@@ -1,0 +1,222 @@
+
+
+CHECKLIST FOR MS SYNOPSIS/THESIS TOPIC APPROVAL DOCUMENT
+DEPARTMENT OF CYBERSECURITY (AIR UNIVERSITY)
+
+Sr. No. 	Content	Yes/No
+1	Title Page	
+2	Table of Contents	
+3	Introduction	
+4	Problem Statement	
+5	Research Questions	
+6	Statement of Objectives	
+7	Literature Review	
+7	Proposed Methodology of Research	
+	a)	Protocol for Data Collection
+b)	Experimental Setup
+c)	Method of Analysis and Validation	
+8	Expected Results	
+9	Thesis Timeline	
+10	References	
+11	Curriculum Vitae of MS Scholar	
+12	Undertaking	
+It is certified that the MS Synopsis/Thesis Topic Approval Report is according to the items listed in the above Check Sheet.
+MS Scholar	Supervisor
+Name: Syed Haleemullah Shah	Name: Dr. Azhar Imran Mudassir
+Signature:	Signature:
+Date:	Date:
+ 
+Anomaly Detection of SQL Injection & XSS attacks using NLP models
+
+ 
+by
+Syed Haleemullah Shah (211848)
+Master of Science in Cybersecurity
+
+
+SUPERVISOR 
+Dr. Azhar Imran Mudassir
+Assistant Professor
+CO-SUPERVISOR
+Dr. Zafar Iqbal 
+Assistant Professor
+
+
+DEPARTMENT OF CYBERSECURITY,
+FACULTY OF COMPUTING AND ARTIFICIAL INTELLIGENCE,
+AIR UNIVERSITY 
+ISLAMABAD 
+
+November 2022 
+ 
+Executive Summary
+
+Nowadays, Web-based attacks are considered as the most common types of attacks. With time these attacks are becoming more and more complex. SQL Injection and XSS attacks are one of the attacks that affect web-based applications and websites. These attacks lie in the top 10 attacks in OWASP. In this study, we propose a Natural Language Processing model (NLP) to detect and prevent cross-site scripting (XSS) as well as Structured Query Language (SQL) Injection attacks. There are a number of researches to detect and prevent web-based attacks (i-e, DoS, DDoS, Botnet attacks) using flow-based detection of features. But this approach cannot be successfully implemented in scripting types of attacks (i.e., SQLi and XSS). Therefore, we need to look for attack patterns which are not considered in existing researches. Our goal is to detect pattern-based attacker behavior and prevent them from causing damage. Also we need a dataset for NLP classification, which is not available in existing methodology. To overcome this issue, we are aiming to build a test bed to launch these attacks, extract data and generate a dataset.
+
+
+
+ 
+Table of Contents
+
+Executive Summary	1
+1. Introduction	2
+2. Problem Statement	2
+3. Research Questions	2
+4. Statement of Objectives	2
+5. Literature Review	2
+6. Proposed Methodology of Research	4
+6.1. Dataset Generation	4
+6.2. Data Preprocessing	4
+6.3. Feature Extraction	5
+6.4. NLP Models	5
+7. Expected Results	5
+8. Thesis Timeline	5
+9. References	6
+Curriculum Vitae of MS Scholar	7
+Undertaking	8
+ 
+ 
+1.	Introduction
+According to the European Union Agency for Cybersecurity (ENISA) 2020 report, web-based attacks are the second most trending cybersecurity attacks. This is caused due to vulnerabilities that occur during authentication and giving input—the web application and websites. These types of attacks are launched by using input queries or inserting malicious scripts to web servers. These applications and the confidential data associated with them and stored on the web need to be protected from the growing number of web-based attacks [12]. These attacks appear to be overwhelming the cyber security teams. With time these attacks are becoming more and more complex. SQL Injection and XSS attacks are one of the attacks that affect web-based applications and websites. These attacks lie in the top 10 attacks in OWASP.
+ 
+Figure: Top 10 web application attacks by ptsecurity.com
+A SQL injection attack happens when structured query language (SQL) code is injected into forms, cookies, or http headers that do not use data sanitizing or validation methods to verify that information fits within prescribed GET or POST parameters. This flaw allows data exfiltration, changes, or deletion from databases that are connected to websites [15]. According to the open web application security project (OWASP), the five main techniques used in SQL injection attacks are union operator, Boolean, error based, out of band, and time delay. Here’s an example of possible SQL injection syntax that can be used to retrieve all customer account balances if not properly restricted on the website: balance FROM accounts WHERE account_owner_id = 0 OR 1=1.
+An XSS attack uses malicious code to redirect users to malicious websites, steal cookies or credentials, or deface websites [13]. This is usually accomplished using malicious scripts that are executed in client browsers because of user input, functional statements, client requests, or other expressions [14]. For example, attackers can attack maliciously crafted URLs via email phishing attempts, email attachments with embedded links, frames on legitimate websites, and web forums that are known to be frequently visited by targeted users.
+There is much research to prevent web-based attacks using flow-based detection of features. But in scripting attacks we need to analyze and detect attacks using pattern-based behavior. 
+2.	Problem Statement
+There are a number of researches to detect and prevent web-based attacks (i-e, DoS, DDoS, Botnet attacks) using flow-based detection of features. But this approach cannot be successfully implemented in scripting types of attacks (i-e, SQLi and XSS). Therefore, we need to look for attack patterns which are not considered in existing researches. Our goal is to detect pattern-based attacker behavior and prevent them from causing damage.
+Also we need a dataset for NLP classification, which is not available in existing methodology. To overcome this issue, we are aiming to build a test bed to launch these attacks, extract data and generate a dataset.
+3.	Research Questions
+
+Q1: How to generate dataset of scripting attacks required to train NLP model?
+Q2. How to analyze the nature of web-based attacks?
+Q2: What are the key attributes of web-based attacks?
+Q3. How to forecast the possible web-based attacks?
+Q4. How NLP models are automating advanced threat detection?
+4.	Statement of Objectives
+Following objectives are intended to achieve through this research:
+●	Web-based scripting attacks detection.
+●	Dataset creation
+●	Attacks classification using NLP models.
+
+5.	Literature Review
+
+Web applications are still the preferred target for cybercriminals, as these applications have achieved widespread popularity among individuals and companies. The cross-site scripting attack (XSS) is one of the most severe concerns highlighted at the forefront of information security experts’ reports [2]. The XSS attack is one of the most common vulnerabilities in web applications. It induces users to execute malicious scripts by inserting HTML or JavaScript code into the effective input area of a website stealing user information [11].
+To exploit an SQL vulnerability SQLIA can be of different shapes. Either it exploits the inappropriate input validation of the input data by the end-user through forms or HTTP and session cookies. [1] An attacker can use different techniques to compromise a database behind the application. For instance, bypassing the authentication process and unauthorized knowledge of the database structure, tautology, crafted queries, and remote execution by unauthorized people, additional query injection, piggy-backing, union query, and more. 
+	PHP remains the most popular server-side language for websites and web applications. According to the latest data from w3techs, it is used by 79% of websites whose server-side language is known. Therefore, secure PHP programming and configuration are of critical importance. SQL Injection vulnerabilities have been on the OWASP Top 10 list since its beginning. They may appear in all languages, including the Web’s two most popular languages, PHP and Java. SQL Injection vulnerabilities pose a serious threat to sensitive data and web application security in general. Attackers may use malicious code to get complete control of the system. [2]
+In [3], authors used XSS_dataset & SQL_inj dataset and applied Binary and Multi classification ML techniques to prevent SQLi and XSS attacks. They applied RFC, SVM, LR, MLP, BiLSTM models and got accuracy rates of 97.88%, 88.22%, 71.02%, 90.99%, 99.26% respectively. In [4], authors used the XSS_Payload dataset to detect Cross-Site Scripting Attacks Using Average Word Embedding and Support Vector Machines. They proposed a Hold out dataset methodology and applied different ML models on all 6078 samples. In [5], authors created a dataset by data collection using a mechanism called beats, to capture data. Their goal was to detect anomalies. They train their model according to features i.e., URL’s, hyperlinks, IP addresses etc. They adopted classification models and got 97.8%, 99.8%, 99.5% of accuracy rates through “Deep auto encoder and RFC” (NSL-KDD dataset), ANN (NSL-KDD dataset), ANN (CICIDS dataset) respectively. 
+	In [6], authors XSS payload from GitHub repo and Used “URLs” as a key feature to detect XSS attack Using Classification Algorithms. In [7], authors came up with an ensemble classification-based approach to detect attack level of SQL injections. They also took the “URLs” feature from OWASP web page derived dataset. By applying ensemble classification methodology, they successfully got a 98% accuracy rate of detecting malicious code and other types of SQL Inj. In [8], the authors proposed a solution to detect SQL injection attacks by applying the String binding method. In this paper [9], authors analyzed the web page traffic and applied a Signature based detection approach to URLS. By applying Boyer's Moore algorithm on the dataset, they got Acc: 93%, 100% on the next four cycles of testing. Authors used 4 different types of datasets and applied a Deep Learning model called “feature fusion”. They analyzed the URLs & request body of HTTP and got 99.39% accurate predictions [10].
+6.	Proposed Methodology of Research
+Based on the identified research gap, this research work addresses the gap by developing a system for detection of SQLi and XSS attacks using NLP models. Our research consists of two parts which are mentioned below.
+6.1.	 Dataset Generation
+●	Test-bed Setup
+
+Firstly, we have established an environment to launch SQLi and XSS attacks in real time. We have used Multiple Victim machines and launch mentioned scripting attacks using all possible techniques to observe each attack’s behavior.
+●	Data Extraction
+After launching such attacks, we analyzed the payload / String data and extracted the malicious hidden scripts.
+
+6.2.	Data Preprocessing
+		In this phase, we will analyze the Application layer and Network layer of the TCP/IP layer model. We will also distinguish the SQLi and XSS flow and extract their payload to save. This data will be considered as malicious.
+	Above mentioned process will be repeated for both normal and malicious traffic and then we’ll convert it to .csv format.
+6.3.	Feature Extraction
+		In this section, we will train our model on the generated dataset. There are many NLP techniques which we can use to extract features of datasets by their own i-e, Word Embedding, TF-IDF, Word2Vec, Glove techniques. Among them, we will consider the best model on the basis of prediction performances.
+6.4.	NLP Models
+		For selecting the NLP model for our research, we are considering different NLP models i-e, BERT model, LDA NLP, BirdTopic etc. Among which we will choose one on the basis of performances. We’ll find the Accuracy, Precision, Recall and Sensitivity rate. Accuracy is the percentage of correct identification over total data instances. Precision, also known as the positive predictive value, represents how often the model correctly identifies an attack. Sensitivity, also known as the true positive rate (TPR). Recall / detection rate, indicates how many of the attacks the model does identify correctly.
+7.	Expected Results
+
+Following are the main expected output of this research.
+●	One conference and one impact factor journal paper.
+●	Dataset generation for scripting attacks.
+●	IDS system development for scripting attacks (i.e., SQLi & XSS attacks).
+●	NLP models for pattern-based detection of attacker’s behavior. 
+
+8.	Thesis Timeline
+Months/Stages	Oct 2022	Nov. 2022	Dec. 2022	Jan. 2023	Feb. 2023	Mar. 2023	May. 2023
+Literature review	Literature review						
+Problem formulation		Problem formulation					
+Solving Problem			Solving Problem				
+Paper Submission				Paper Submission			
+More extensions of problem					More extensions of problem		
+Write up and submission of thesis						Write up	Submission of thesis
+
+9.	References 
+1.	B. Appiah, E. Opoku-Mensah, and Z. Qin, “Sql injection attack detection using fingerprints and pattern matching technique,” in 2017 8th IEEE International Conference on Software  engineering and Service Science (ICSESS). IEEE, 2017, pp. 583–587
+2.	Kareem, F. Q., Ameen, S. Y., Salih, A. A., Ahmed, D. M., Kak, S. F., Yasin, H. M., & Omar, N. (2021). SQL injection attacks prevention system technology. Asian Journal of Research in Computer Science, 6(15), 13-32.
+3.	A. A. R. Farea, C. Wang, E. Farea and A. Ba Alawi, "Cross-Site Scripting (XSS) and SQL Injection Attacks Multi-classification Using Bidirectional LSTM Recurrent Neural Network," 2021 IEEE International Conference on Progress in Informatics and Computing (PIC), 2021, pp. 358-363, doi: 10.1109/PIC53636.2021.9687064. 
+4.	Mokbal, F. M. M., Wang, D., & Wang, X. (2022). Detect Cross-Site Scripting Attacks Using Average Word Embedding and Support Vector Machine. International Journal of Network Security, 4(1), 20-28.
+5.	Madhuvantha, K. A. N., Hussain, M. H., De Silva, H. T., Liyanage, U. I. D., Rupasinghe, L., & Liyanapathirana, C. (2021, December). Autonomous Cyber AI for Anomaly Detection. In 2021 3rd International Conference on Advancements in Computing (ICAC) (pp. 85-90). IEEE.
+6.	Perumal, S. (2021, July). Stacking Ensemble-based XSS Attack Detection Strategy Using Classification Algorithms. In 2021 6th International Conference on Communication and Electronics Systems (ICCES) (pp. 897-901). IEEE.
+7.	Kasim, Ö. (2021). An ensemble classification-based approach to detect attack level of SQL injections. Journal of Information Security and Applications, 59, 102852.
+8.	Mitra, S., Roy, S. S., Sarkar, M., Bhowmik, S., & Maur, S. (2021, September). Prevention of SQL Injection and Security Enhancement in Cyber Networks. In 2021 5th International Conference on Electronics, Materials Engineering & Nano-Technology (IEMENTech) (pp. 1-6). IEEE.
+9.	Azman, M. A., Marhusin, M. F., & Sulaiman, R. (2021). Machine Learning-Based Technique to Detect SQL Injection Attack. Journal of Computer Science.
+10.	Zhao, C., Si, S., Tu, T., Shi, Y., & Qin, S. (2022). Deep-Learning Based Injection Attacks Detection Method for HTTP. Mathematics, 10(16), 2914.	
+11. 	X. Zhang, Y. Zhou, S. Pei, J. Zhuge and J. Chen, "Adversarial Examples Detection for XSS Attacks Based on Generative Adversarial Networks," in IEEE Access, vol. 8, pp. 10989-10996, 2020, doi: 10.1109/ACCESS.2020.2965184.	
+12. 	Singh, K., Mahajan, A., & Mansotra, V. (2022). Deep Learning Approach Based on ADASYN for Detection of Web Attacks in the CICIDS2017 Dataset. In Rising Threats in Expert Applications and Solutions (pp. 53-62). Springer, Singapore.
+13.	Alsaffar, M., Aljaloud, S., Mohammed, B. A., Al-Mekhlafi, Z. G., Almurayziq, T. S., Alshammari, G., & Alshammari, A. (2022). Detection of Web Cross-Site Scripting (XSS) Attacks. Electronics, 11(14), 2212.
+14.	Ravishankar, N., Raju, M. B., & Ravi, N. C. Advanced LSTM Attention with Hybrid Framework for Detection and Prevention of SQLI and XSS Attacks.
+15.	Reddy, H. B. S. (2022). A Proposal: For Emerging Gaps in Finding Firm Solutions for Cross Site Scripting Attacks on Web Applications. Journal homepage: www.ijrpr.com ISSN, 2582, 7421.		
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+Curriculum Vitae of MS Scholar
+
+Name: Syed Haleemullah Shah
+Father’s Name: Muhammad Saeedullah
+Registration Number: 211848
+Contact Information:
+Address: House#05, Shamim Market, Nari Road, Mandian, Abbottabad
+Phone: 0331-9331669
+E-mail(s): 211848@students.au.edu.pk
+Specialization Area: Machine Learning, Natural Language Processing, Cyber Security
+
+Coursework Details:
+Sr. No.	Subject Name (Credit Hours)	Status (Passed/Continuing/Result Awaiting/Not Yet Enrolled	Grade
+1	Applied Network Security	Passed	A-
+2	Applied Network Security Lab	Passed	B+
+3	Information Assurance	Passed	B
+4	Software Security	Passed	B-
+5	Cybersecurity for AI & AI for Cybersecurity	Passed	B
+6	Data Security	Passed	B+
+7	IoT Security	Passed	B
+8	Research Methodology	Passed	B+
+9	Advanced Malware Analysis	Continuing	N/A
+10	Network Forensics	Continuing	N/A
+
+	
+
+
+Undertaking
+
+I certify that the research work titled “Anomaly Detection of SQL Injection & XSS attacks using NLP model” is my own work. The work has not been presented elsewhere for assessment in whole or in part, and where the material has been used from other sources, it has been properly acknowledged/referred.
+
+
+
+
+Signature of Student: 
+Name of Student: Syed Haleemullah Shah 
+Registration Number: 211848
+
+
+
+
+
+
+
+
